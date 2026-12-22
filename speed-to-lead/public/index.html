@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Reply live demo · Market Studio</title>
+<meta name="description" content="Fill in the form as if you were your own customer and see AI reply in seconds.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="https://www.marketstudio.ca/"><img src="/logo.svg" alt="market studio." height="28"></a></header>
+<main>
+  <p class="name">First Reply</p>
+  <h1>Be your own customer.</h1>
+  <p class="lede" id="lede">Fill in the form and see how fast your business could reply.</p>
+  <div class="grid">
+    <section aria-labelledby="k1">
+      <h2 id="k1"><span>1</span>Lead comes in</h2>
+      <form class="card" id="form" novalidate>
+        <label>First name<input id="name" autocomplete="given-name" maxlength="30" required></label>
+        <label>Your company<input id="company" autocomplete="organization" maxlength="40" required></label>
+        <label>Job<select id="job"></select></label>
+        <div id="smsFields" hidden>
+          <label>Your mobile<input id="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="403 555 0123"></label>
+          <label class="check"><input type="checkbox" id="consent"><span id="consentText"></span></label>
+          <label class="check"><input type="checkbox" id="followUp"><span>Market Studio can also contact me about setting this up. (Optional)</span></label>
+        </div>
+        <div id="turnstile"></div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="btn" id="go" disabled>Send request</button>
+        <button type="button" class="link" id="switch" hidden></button>
+        <p class="fine">We use this only to run the demo. Messages are deleted after 30 days and your details after 180. <a href="https://www.marketstudio.ca/privacy.html">Privacy</a></p>
+      </form>
+    </section>
+    <section aria-labelledby="k2">
+      <h2 id="k2"><span>2</span>AI replies and qualifies</h2>
+      <div class="phone">
+        <div class="phone-top"><b id="biz">Your company</b><small id="timer">Waiting for a lead</small></div>
+        <div class="chat" id="chat" aria-live="polite"><p class="empty">Send the form to start.</p></div>
+        <form class="say" id="say" hidden><input id="text" aria-label="Reply as the customer" placeholder="Reply as the customer" maxlength="500" autocomplete="off"><button class="btn">Send</button></form>
+      </div>
+    </section>
+    <section aria-labelledby="k3">
+      <h2 id="k3"><span>3</span>You see it all</h2>
+      <div class="card">
+        <p class="alert" id="alert" role="status" hidden></p>
+        <h3>New leads</h3>
+        <ul id="rows">
+          <li><b>Priya</b><i class="tag warm">Warm</i><small>Bathroom renovation</small><small>Follow up later</small></li>
+          <li><b>Marc</b><i class="tag hot">Hot</i><small>Basement development</small><small>Booked Fri at 9:00 am</small></li>
+        </ul>
+        <p class="fine">Priya and Marc are examples.</p>
+      </div>
+      <p class="cta" id="cta" hidden>Want First Reply for your business? <a class="btn" href="https://www.marketstudio.ca/#contact">Talk to us</a></p>
+    </section>
+  </div>
+</main>
+<footer>Market Studio · Suite 207 - 918 16 Ave NW, Calgary, AB T2M 0K3 · <a href="mailto:hello.marketstudio@gmail.com">hello.marketstudio@gmail.com</a></footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

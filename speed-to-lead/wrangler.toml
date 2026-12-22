@@ -1,0 +1,37 @@
+name = "speed-to-lead"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "public"
+run_worker_first = ["/api/*", "/twilio/*", "/admin"]
+
+[[durable_objects.bindings]]
+name = "DEMO"
+class_name = "Demo"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Demo"]
+
+[observability]
+enabled = true
+
+# Settings that are safe to see in the repo. Passwords and keys are added as
+# secrets in Cloudflare instead (see README.md).
+[vars]
+DEMO_ENABLED = "true"          # "false" switches the whole demo off
+SMS_ENABLED = "false"          # "true" sends real texts; "false" runs the chat on the page
+ALLOW_US = "false"             # keep "false" until US (A2P 10DLC) registration is approved
+AI_MODEL = "claude-opus-5-6"
+TURNSTILE_SITE_KEY = ""        # public key, not a secret
+
+# Hard ceilings. When one is reached the demo pauses until the next day or month.
+MAX_DEMOS_PER_DAY = "25"
+MAX_DEMOS_PER_IP_PER_DAY = "3"
+MAX_REPLIES_PER_DEMO = "10"
+MAX_SMS_PER_DAY = "150"        # counted in billed segments, both directions
+MAX_SMS_PER_MONTH = "600"
+MAX_AI_PER_DAY = "200"
+MAX_AI_PER_MONTH = "1000"
