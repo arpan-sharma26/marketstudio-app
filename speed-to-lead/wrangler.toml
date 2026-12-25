@@ -1,4 +1,4 @@
-name = "speed-to-lead"
+name = "first-reply"
 main = "src/index.js"
 compatibility_date = "2025-09-01"
 compatibility_flags = ["nodejs_compat"]
@@ -8,7 +8,7 @@ directory = "public"
 run_worker_first = ["/api/*", "/twilio/*", "/admin"]
 
 [[durable_objects.bindings]]
-name = "DEMO"
+name = "first-reply"
 class_name = "Demo"
 
 [[migrations]]
@@ -25,7 +25,7 @@ DEMO_ENABLED = "true"          # "false" switches the whole demo off
 SMS_ENABLED = "false"          # "true" sends real texts; "false" runs the chat on the page
 ALLOW_US = "false"             # keep "false" until US (A2P 10DLC) registration is approved
 AI_MODEL = "claude-opus-5-6"
-TURNSTILE_SITE_KEY = ""        # public key, not a secret
+TURNSTILE_SITE_KEY = "0x4AAAAAAHBvQwe14KO5x4Uy"        # public key, not a secret
 
 # Hard ceilings. When one is reached the demo pauses until the next day or month.
 MAX_DEMOS_PER_DAY = "25"
