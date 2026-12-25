@@ -8,7 +8,7 @@ directory = "public"
 run_worker_first = ["/api/*", "/twilio/*", "/admin"]
 
 [[durable_objects.bindings]]
-name = "first-reply"
+name = "DEMO"
 class_name = "Demo"
 
 [[migrations]]
