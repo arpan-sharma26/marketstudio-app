@@ -11,7 +11,7 @@ import { join } from "node:path";
 const PORT = 8911, MOCK = 8912, TOKEN = "test-token", APP = `http://127.0.0.1:${PORT}`;
 const sent = [], aiCalls = [];
 let ai, aiDelay = 0, aiFail = false, smsFail = null, worker, mock, dir, sidN = 0, ipN = 0;
-const plan = (over) => ({ reply: "Got it. Where is the job?", temperature: "warm", timeline: "", location: "", notes: "", book_slot: 0, handoff: false, done: false, ...over });
+const plan = (over) => ({ reply: "Got it. Where is the job?", temperature: "warm", timeline: "", location: "", notes: "", book_slot: 0, booking_answer: "", handoff: false, done: false, ...over });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, what) {
   for (let i = 0; i < 100; i++) { const v = await fn(); if (v) return v; await wait(50); }
@@ -96,6 +96,23 @@ test("form to booked visit, over text", async () => {
   assert.equal(v.temperature, "hot");
   assert.equal(v.messages, undefined, "texts are not shown on the page");
   assert.equal(v.phone, undefined);
+});
+
+test("a booking also answers a question, and the time can be changed", async () => {
+  const { id } = await start({ channel: "web" });
+  ai = plan({ reply: "ignored", book_slot: 1, booking_answer: "I'm an AI assistant." });
+  let v = await post(`/api/lead/${id}/message`, { text: "The first one. Are you a person?" });
+  const first = v.booked;
+  assert.match(v.messages.at(-2).body, /^You're booked .*nobody is coming\.\) I'm an AI assistant\.$/);
+  ai = plan({ reply: "ignored", book_slot: 2 });
+  v = await post(`/api/lead/${id}/message`, { text: "Can we do the second one instead?" });
+  assert.notEqual(v.booked, first);
+  assert.match(v.messages.at(-1).body, /as the owner: Booking changed, Sam/);
+  const changed = v.booked;
+  ai = plan({ reply: "See you then." });
+  v = await post(`/api/lead/${id}/message`, { text: "Thanks" });
+  assert.equal(v.messages.at(-1).body, "See you then.");
+  assert.equal(v.booked, changed);
 });
 
 test("one demo per number per day", async () => assert.equal((await start()).status, 429));

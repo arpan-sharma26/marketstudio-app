@@ -68,18 +68,18 @@ export const CONSENT = "Text me the demo. I'll get about 7 texts from Market Stu
 
 // Never includes the company name: until the person replies we don't know the number is theirs.
 export function firstText(name, job) {
-  return plainText(`First Reply demo by Market Studio, marketstudio.ca. Hi ${name}, thanks for asking about ` +
-    `${job.label.toLowerCase()}. ${job.ask} Reply STOP to end.`);
+  return plainText(`First Reply demo by Market Studio, marketstudio.ca. Hi ${name}, thanks for your ` +
+    `${job.label.toLowerCase()} request. ${job.ask} Reply STOP to end.`);
 }
 
-export function bookedText(slot, company) {
-  return plainText(`You're booked with ${company} for ${slot}. (This is a demo, so nobody is coming.)`);
+export function bookedText(slot, company, answer = "") {
+  return plainText(`You're booked with ${company} for ${slot}. (This is a demo, so nobody is coming.)${answer ? ` ${answer}` : ""}`);
 }
 
 // Sent after the booking, to show what the business owner receives.
-export function ownerText(lead) {
+export function ownerText(lead, changed = false) {
   const details = [lead.job, lead.location, lead.timeline].filter(Boolean).join(", ");
-  return plainText(`And this is the text you'd get as the owner: New booking, ${lead.name}, ${lead.booked}. ` +
+  return plainText(`And this is the text you'd get as the owner: ${changed ? "Booking changed" : "New booking"}, ${lead.name}, ${lead.booked}. ` +
     `${details}. Want First Reply for ${lead.company}? marketstudio.ca`);
 }
 
