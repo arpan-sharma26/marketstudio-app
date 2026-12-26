@@ -4,7 +4,7 @@ import { plainText } from "./text.js";
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["reply", "temperature", "timeline", "location", "notes", "book_slot", "handoff", "done"],
+  required: ["reply", "temperature", "timeline", "location", "notes", "book_slot", "booking_answer", "handoff", "done"],
   properties: {
     reply: { type: "string", description: "The text message to send." },
     temperature: { type: "string", enum: ["hot", "warm", "cold"], description: "hot: wants the work soon or picks a time. warm: interested, later or unsure. cold: not interested or not a real lead." },
@@ -12,6 +12,7 @@ const SCHEMA = {
     location: { type: "string", description: "The town or neighbourhood of the job. Empty if unknown." },
     notes: { type: "string", description: "One short line the business owner would find useful. Empty if nothing yet." },
     book_slot: { type: "integer", description: "Number of the visit time the customer just accepted, or 0." },
+    booking_answer: { type: "string", description: "Only when book_slot is not 0 and the same message also asked something: the short answer to it, with no greeting and no mention of the visit time. Otherwise empty." },
     handoff: { type: "boolean", description: "True if this reply passes the customer to a person." },
     done: { type: "boolean", description: "True when the conversation is finished and needs no more replies." },
   },
@@ -40,8 +41,8 @@ Visit times you can offer (offer only these):
 ${slots.map((s, i) => `${i + 1}. ${s}`).join("\n")}
 
 ${lead.booked
-    ? `They are already booked for ${lead.booked}. Answer briefly and set book_slot to 0.`
-    : "When the customer clearly accepts one of these times, set book_slot to its number. The system then sends the confirmation, so never say a visit is booked yourself. Otherwise set it to 0."}
+    ? `They are already booked for ${lead.booked}. Answer briefly. If they clearly ask to move to another of these times, set book_slot to its number and the system confirms the change. If they want a different time but haven't picked one, offer two others. Otherwise set book_slot to 0.`
+    : "When the customer clearly accepts one of these times, set book_slot to its number. The system then sends the confirmation, so never say a visit is booked yourself. If the same message also asks something, answer it in booking_answer, because the confirmation replaces your reply. Otherwise set book_slot to 0."}
 
 Limits:
 - Never state prices, discounts, guarantees, licences or facts about ${lead.company} that you were not given. Say they will cover that at the visit.
@@ -81,6 +82,7 @@ export async function nextReply(env, lead, slots, history) {
     timeline: plainText(out.timeline, 60),
     location: plainText(out.location, 60),
     notes: plainText(out.notes, 160),
+    bookingAnswer: plainText(out.booking_answer, 160),
     slot: slots[Number(out.book_slot) - 1] || null,
     handoff: out.handoff === true,
     done: out.done === true || out.handoff === true,

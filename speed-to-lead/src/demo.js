@@ -157,8 +157,8 @@ export class Demo extends DurableObject {
     // They may have texted STOP while the AI was writing.
     if (this.lead(id)?.closed) return;
 
-    const booked = out && !lead.booked ? out.slot : null;
-    const text = !out ? SNAG : booked ? bookedText(booked, lead.company) : out.reply;
+    const booked = out && out.slot !== lead.booked ? out.slot : null; // a first booking or a changed time
+    const text = !out ? SNAG : booked ? bookedText(booked, lead.company, out.bookingAnswer) : out.reply;
     const last = lead.replies + 1 >= this.limit("MAX_REPLIES_PER_DEMO");
     this.sql.exec("UPDATE leads SET replies = replies + 1 WHERE id = ?", id);
     if (out) {
@@ -168,7 +168,7 @@ export class Demo extends DurableObject {
         booked || lead.booked, status, out.done && !booked ? 1 : last ? 1 : 0, id);
     }
     await this.say(lead, text, origin);
-    if (booked) await this.say(lead, ownerText(this.lead(id)), origin);
+    if (booked) await this.say(lead, ownerText(this.lead(id), !!lead.booked), origin);
   }
 
   close(id) { this.sql.exec("UPDATE leads SET closed = 1 WHERE id = ?", id); }
